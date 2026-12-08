@@ -113,6 +113,42 @@
       box-shadow: 0 8px 20px -6px rgba(0,0,0,.5);
     }
 
+    /* ---------- Family Recipe Vault ---------- */
+    .recipe-feature { padding-bottom: 48px; }
+    .recipe-card {
+      display: flex; align-items: center; gap: 24px;
+      max-width: 900px; margin-inline: auto; padding: 20px;
+      border: 1px solid transparent; border-radius: 26px;
+      background: linear-gradient(115deg, #21152f, #15122e) padding-box,
+        linear-gradient(120deg, var(--pink), var(--orange), var(--violet)) border-box;
+      text-decoration: none; box-shadow: 0 16px 45px -24px rgba(255,61,139,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .recipe-card:hover { transform: translateY(-3px); box-shadow: 0 20px 48px -22px rgba(255,61,139,.6); }
+    .recipe-card:focus-visible, nav a:focus-visible { outline: 3px solid var(--teal); outline-offset: 5px; }
+    .recipe-photo { width: 144px; height: 144px; object-fit: cover; border-radius: 18px; flex-shrink: 0; }
+    .recipe-copy { flex: 1; min-width: 0; }
+    .recipe-tag { display: block; color: var(--orange); font-size: .875rem; font-weight: 600; margin-bottom: 10px; }
+    .recipe-copy h2 { font-size: clamp(1.65rem, 3vw, 2.1rem); }
+    .recipe-copy p { color: var(--muted); margin: 10px 0 0; }
+    .recipe-cta { flex-shrink: 0; padding: 12px 20px; border-radius: 999px; background: linear-gradient(135deg, var(--pink), var(--orange)); color: #171022; font-weight: 600; }
+    nav ul a.recipe-nav { color: var(--orange); }
+    nav ul a.recipe-nav:hover { color: var(--yellow); }
+    @media (max-width: 700px) {
+      .recipe-card { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 18px; }
+      .recipe-photo { width: 100px; height: 112px; }
+      .recipe-cta { grid-column: 1 / -1; text-align: center; }
+    }
+    @media (max-width: 560px) {
+      nav ul li.hide-sm { display: none; }
+      nav ul { gap: 12px; }
+    }
+    @media (max-width: 380px) {
+      nav .wrap { height: auto; min-height: 64px; flex-wrap: wrap; justify-content: center; gap: 6px 20px; padding-block: 10px; }
+      .recipe-card { padding: 16px; gap: 14px; grid-template-columns: 80px minmax(0, 1fr); }
+      .recipe-photo { width: 80px; height: 112px; }
+    }
+
     /* ---------- Sections ---------- */
     section.block { padding: 88px 0; }
     section.block.alt { background: var(--bg-2); }
@@ -205,6 +241,7 @@
         <li class="hide-sm"><a href="#top">Home</a></li>
         <li><a href="#weather">Weather</a></li>
         <li><a href="#games">Games</a></li>
+        <li><a class="recipe-nav" href="https://vault.more-ron.com" target="_blank" rel="noopener" aria-label="Family Recipe Vault">Recipes</a></li>
       </ul>
     </div>
   </nav>
@@ -230,11 +267,17 @@
     </div>
   </header>
 
-  <div class="wrap" style="padding: 0 0 40px; text-align: center;">
-    <a class="btn primary" href="https://vault.more-ron.com" target="_blank" rel="noopener">
-      <span aria-hidden="true">📖</span> Family Recipe Vault
+  <section class="wrap recipe-feature" aria-label="Family recipes">
+    <a class="recipe-card" href="https://vault.more-ron.com" target="_blank" rel="noopener">
+      <img class="recipe-photo" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&amp;fit=crop&amp;w=480&amp;q=85" width="144" height="144" alt="A colorful meal with fresh vegetables, grains and herbs" loading="lazy">
+      <div class="recipe-copy">
+        <span class="recipe-tag">Good food. Great memories.</span>
+        <h2>Family Recipe Vault</h2>
+        <p>A little more flavor. A lot more family.</p>
+      </div>
+      <span class="recipe-cta">Open the vault</span>
     </a>
-  </div>
+  </section>
 
   <section class="block alt" id="weather">
     <div class="wrap">
